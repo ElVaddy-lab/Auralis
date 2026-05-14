@@ -1,0 +1,95 @@
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #f4f1e8;
+  background: #050505;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: auto;
+  background: #050505;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #050505;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #d6ff72;
+  color: #050505;
+}
+
+.hero-line-grid {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(244, 241, 232, 0) 0,
+    rgba(244, 241, 232, 0) 70px,
+    rgba(244, 241, 232, 0.9) 71px,
+    rgba(244, 241, 232, 0.9) 72px
+  );
+  animation: grid-drift 7s linear infinite;
+}
+
+.cta-grid {
+  background-image:
+    linear-gradient(rgba(244, 241, 232, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 241, 232, 0.4) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, black, transparent 72%);
+}
+
+.cta-mask {
+  background:
+    radial-gradient(circle at 46% 48%, rgba(214, 255, 114, 0.18), transparent 24%),
+    linear-gradient(90deg, transparent, rgba(244, 241, 232, 0.07), transparent);
+  mask-image: linear-gradient(90deg, transparent, black 24%, black 76%, transparent);
+}
+
+.project-visual {
+  transform: translateZ(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .hero-line-grid {
+    animation: none;
+  }
+}
